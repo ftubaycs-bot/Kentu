@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q HAZCE_Browser_Netlify_Ready.zip
+      - run: sed -i 's/singleLine = true/setSingleLine(true)/' HAZCE_Browser_Source/HAZCE_Browser/app/src/main/java/com/hazce/browser/MainActivity.kt
       - run: printf '\nkotlin { jvmToolchain(17) }\n' >> HAZCE_Browser_Source/HAZCE_Browser/app/build.gradle.kts
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
